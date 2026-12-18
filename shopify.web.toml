@@ -1,0 +1,5 @@
+name = "ext-lab"
+roles = ["frontend", "backend"]
+
+[commands]
+dev = "php artisan serve"

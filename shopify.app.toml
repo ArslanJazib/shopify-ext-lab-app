@@ -1,0 +1,20 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "31862d5d27ad310c1ff26c2163c5c8f4"
+application_url = "https://discovery-schema-roulette-try.trycloudflare.com"
+embedded = true
+name = "ext-lab"
+
+[webhooks]
+api_version = "2027-01"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_products"
+
+[auth]
+redirect_urls = [ "https://discovery-schema-roulette-try.trycloudflare.com/authenticate" ]
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
