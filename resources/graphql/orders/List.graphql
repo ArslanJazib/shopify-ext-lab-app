@@ -1,0 +1,29 @@
+query OrderList(
+  $first: Int
+  $after: String
+  $last: Int
+  $before: String
+  $query: String
+  $sortKey: OrderSortKeys
+  $reverse: Boolean
+) {
+  ordersCount(query: $query) {
+    count
+  }
+  orders(
+    first: $first
+    after: $after
+    last: $last
+    before: $before
+    query: $query
+    sortKey: $sortKey
+    reverse: $reverse
+  ) {
+    pageInfo {
+      ...PageInfo
+    }
+    nodes {
+      ...OrderRow
+    }
+  }
+}

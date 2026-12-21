@@ -1,0 +1,23 @@
+query DashboardSummary {
+  shop {
+    name
+    currencyCode
+  }
+  allProducts: productsCount {
+    count
+  }
+  activeProducts: productsCount(query: "status:active") {
+    count
+  }
+  allOrders: ordersCount {
+    count
+  }
+  unfulfilledOrders: ordersCount(query: "fulfillment_status:unfulfilled") {
+    count
+  }
+  recentOrders: orders(first: 5, sortKey: PROCESSED_AT, reverse: true) {
+    nodes {
+      ...OrderRow
+    }
+  }
+}

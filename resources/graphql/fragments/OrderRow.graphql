@@ -1,0 +1,15 @@
+fragment OrderRow on Order {
+  id
+  name
+  processedAt
+  displayFinancialStatus
+  displayFulfillmentStatus
+  totalPriceSet {
+    shopMoney {
+      ...Money
+    }
+  }
+  customer {
+    displayName
+  }
+}

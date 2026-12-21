@@ -1,0 +1,32 @@
+query OrderShow($id: ID!) {
+  order(id: $id) {
+    ...OrderRow
+    subtotalPriceSet {
+      shopMoney {
+        ...Money
+      }
+    }
+    totalShippingPriceSet {
+      shopMoney {
+        ...Money
+      }
+    }
+    totalTaxSet {
+      shopMoney {
+        ...Money
+      }
+    }
+    lineItems(first: 50) {
+      nodes {
+        title
+        quantity
+        sku
+        originalTotalSet {
+          shopMoney {
+            ...Money
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+fragment ProductRow on Product {
+  id
+  title
+  status
+  vendor
+  tracksInventory
+  totalInventory
+  priceRangeV2 {
+    minVariantPrice {
+      ...Money
+    }
+  }
+}

@@ -1,0 +1,11 @@
+query ShopDetails {
+  shop {
+    name
+    myshopifyDomain
+    email
+    currencyCode
+    plan {
+      displayName
+    }
+  }
+}

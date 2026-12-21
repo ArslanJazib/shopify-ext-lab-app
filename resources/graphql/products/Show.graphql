@@ -1,0 +1,26 @@
+query ProductShow($id: ID!) {
+  product(id: $id) {
+    ...ProductRow
+    handle
+    productType
+    createdAt
+    updatedAt
+    featuredMedia {
+      preview {
+        image {
+          url
+          altText
+        }
+      }
+    }
+    variants(first: 50) {
+      nodes {
+        id
+        title
+        sku
+        price
+        inventoryQuantity
+      }
+    }
+  }
+}

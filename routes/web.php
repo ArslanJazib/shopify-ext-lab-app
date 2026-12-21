@@ -1,12 +1,20 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ShopifyController;
 
-Route::get('/', function () {
-    return view('welcome');
-})->middleware(['verify.shopify'])->name('home');
+Route::middleware(['verify.shopify'])->group(function () {
+    Route::get('/', DashboardController::class)->name('home');
 
-Route::get('/shopify', [ShopifyController::class, 'index'])
-    ->middleware(['verify.shopify'])
-->name('shopify.index');
+    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+    Route::get('/products/{product}', [ProductController::class, 'show'])
+        ->whereNumber('product')
+        ->name('products.show');
+
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{order}', [OrderController::class, 'show'])
+        ->whereNumber('order')
+        ->name('orders.show');
+});

@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Helpers;
+
+class AdminUrl
+{
+    public static function product(string|int $id): string
+    {
+        return "shopify://admin/products/{$id}";
+    }
+
+    public static function order(string|int $id): string
+    {
+        return "shopify://admin/orders/{$id}";
+    }
+
+    public static function newProduct(): string
+    {
+        return 'shopify://admin/products/new';
+    }
+}

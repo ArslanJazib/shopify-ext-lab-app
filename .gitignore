@@ -35,6 +35,7 @@ extensions/**/dist/
 extensions/**/generated/
 
 # --- Local AI tool settings (personal, not shared) ---
+.claude/skills
 .claude/settings.local.json
 
 # --- Local certificates and scratch files ---
