@@ -2,7 +2,8 @@
 
 @section('page-content')
     <s-page heading="Products">
-        <s-button slot="primary-action" variant="primary" onclick="window.location.reload()">Refresh</s-button>
+        <s-button slot="primary-action" variant="primary" href="{{ URL::tokenRoute('products.create') }}">Add product</s-button>
+        <s-button slot="secondary-actions" onclick="window.location.reload()">Refresh</s-button>
 
         <x-error-banner :message="$error" />
 

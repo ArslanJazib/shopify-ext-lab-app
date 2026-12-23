@@ -1,0 +1,41 @@
+query CollectionList(
+  $first: Int
+  $after: String
+  $last: Int
+  $before: String
+  $query: String
+) {
+  collectionsCount(query: $query) {
+    count
+  }
+  collections(
+    first: $first
+    after: $after
+    last: $last
+    before: $before
+    query: $query
+    sortKey: UPDATED_AT
+    reverse: true
+  ) {
+    pageInfo {
+      ...PageInfo
+    }
+    nodes {
+      id
+      title
+      handle
+      productsCount {
+        count
+      }
+      sources {
+        ... on CollectionConditionsSource {
+          inclusion {
+            conditions {
+              id
+            }
+          }
+        }
+      }
+    }
+  }
+}

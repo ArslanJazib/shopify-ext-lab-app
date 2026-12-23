@@ -3,8 +3,10 @@ query ProductShow($id: ID!) {
     ...ProductRow
     handle
     productType
+    descriptionHtml
     createdAt
     updatedAt
+    hasOnlyDefaultVariant
     featuredMedia {
       preview {
         image {
@@ -13,6 +15,10 @@ query ProductShow($id: ID!) {
         }
       }
     }
+    options(first: 3) {
+      name
+      values
+    }
     variants(first: 50) {
       nodes {
         id
@@ -20,6 +26,37 @@ query ProductShow($id: ID!) {
         sku
         price
         inventoryQuantity
+        inventoryItem {
+          tracked
+        }
+        swatch: metafield(namespace: "$app:swatch", key: "color") {
+          value
+          compareDigest
+        }
+      }
+    }
+    media(first: 20) {
+      nodes {
+        ... on MediaImage {
+          id
+          alt
+          fileStatus
+          image {
+            url
+          }
+        }
+      }
+    }
+    sizeGuide: metafield(namespace: "$app:size_guide", key: "guide") {
+      reference {
+        ... on Metaobject {
+          id
+          handle
+          fields {
+            key
+            value
+          }
+        }
       }
     }
   }

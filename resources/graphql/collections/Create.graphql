@@ -1,0 +1,11 @@
+mutation CollectionCreate($collection: CollectionCreateInput!) {
+  collectionCreate(collection: $collection) {
+    collection {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

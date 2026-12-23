@@ -1,0 +1,59 @@
+query CollectionShow($id: ID!) {
+  collection(id: $id) {
+    id
+    title
+    handle
+    productsCount {
+      count
+    }
+    sources {
+      ... on CollectionConditionsSource {
+        id
+        inclusion {
+          matchType
+          conditions {
+            __typename
+            id
+            ... on CollectionSourceInclusionConditionProductTitle {
+              relation
+              values
+            }
+            ... on CollectionSourceInclusionConditionProductVendor {
+              relation
+              values
+            }
+            ... on CollectionSourceInclusionConditionProductType {
+              relation
+              values
+            }
+            ... on CollectionSourceInclusionConditionProductTag {
+              relation
+              values
+            }
+            ... on CollectionSourceInclusionConditionVariantPrice {
+              relation
+              value {
+                amount
+              }
+            }
+          }
+          selections(first: 100) {
+            nodes {
+              product {
+                id
+                title
+              }
+            }
+          }
+        }
+      }
+    }
+    products(first: 50) {
+      nodes {
+        id
+        title
+        status
+      }
+    }
+  }
+}

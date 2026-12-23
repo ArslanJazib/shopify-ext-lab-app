@@ -1,0 +1,11 @@
+mutation CollectionConditionsSourceUpdate($input: CollectionUpdateConditionsSourceInput!) {
+  collectionConditionsSourceUpdate(input: $input) {
+    source {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

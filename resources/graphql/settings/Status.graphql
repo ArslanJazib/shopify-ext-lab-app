@@ -1,0 +1,15 @@
+query SettingsStatus($swatchNamespace: String!, $swatchKey: String!, $sizeGuideType: String!, $linkNamespace: String!, $linkKey: String!) {
+  swatchField: metafieldDefinitions(first: 1, ownerType: PRODUCTVARIANT, namespace: $swatchNamespace, key: $swatchKey) {
+    nodes {
+      id
+    }
+  }
+  sizeGuideDefinition: metaobjectDefinitionByType(type: $sizeGuideType) {
+    id
+  }
+  sizeGuideField: metafieldDefinitions(first: 1, ownerType: PRODUCT, namespace: $linkNamespace, key: $linkKey) {
+    nodes {
+      id
+    }
+  }
+}

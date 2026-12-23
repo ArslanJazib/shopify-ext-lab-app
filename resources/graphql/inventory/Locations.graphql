@@ -1,0 +1,9 @@
+query Locations {
+  locations(first: 20) {
+    nodes {
+      id
+      name
+      isActive
+    }
+  }
+}

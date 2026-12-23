@@ -13,4 +13,27 @@ return [
 
     'per_page' => (int) env('SHOPIFY_PER_PAGE', 15),
 
+    /*
+    |--------------------------------------------------------------------------
+    | App-owned Metafields and Metaobjects
+    |--------------------------------------------------------------------------
+    |
+    | "$app:" namespaces and types belong to this app: only it can create the
+    | definitions, so two apps can use the same names without clashing.
+    |
+    */
+
+    'swatch' => [
+        'owner_type' => 'PRODUCTVARIANT',
+        'namespace' => '$app:swatch',
+        'key' => 'color',
+        'type' => 'color',
+    ],
+
+    'size_guide' => [
+        'type' => '$app:size_guide',
+        'link_namespace' => '$app:size_guide',
+        'link_key' => 'guide',
+    ],
+
 ];

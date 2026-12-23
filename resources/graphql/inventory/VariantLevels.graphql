@@ -1,0 +1,25 @@
+query VariantLevels($id: ID!) {
+  productVariant(id: $id) {
+    id
+    title
+    product {
+      id
+      title
+    }
+    inventoryItem {
+      id
+      tracked
+      inventoryLocationItems(first: 20) {
+        nodes {
+          active
+          available
+          onHand
+          location {
+            id
+            name
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+mutation CollectionUpdate($collection: CollectionUpdateInput!) {
+  collectionUpdate(collection: $collection) {
+    collection {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

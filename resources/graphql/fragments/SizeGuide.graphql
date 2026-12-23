@@ -1,0 +1,8 @@
+fragment SizeGuide on Metaobject {
+  id
+  handle
+  fields {
+    key
+    value
+  }
+}

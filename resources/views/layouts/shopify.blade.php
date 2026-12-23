@@ -10,7 +10,11 @@
     <ui-nav-menu>
         <a href="{{ URL::tokenRoute('home') }}" rel="home">Home</a>
         <a href="{{ URL::tokenRoute('products.index') }}">Products</a>
+        <a href="{{ URL::tokenRoute('collections.index') }}">Collections</a>
         <a href="{{ URL::tokenRoute('orders.index') }}">Orders</a>
+        <a href="{{ URL::tokenRoute('size-guides.index') }}">Size guides</a>
+        <a href="{{ URL::tokenRoute('exports.products.show') }}">Export</a>
+        <a href="{{ URL::tokenRoute('settings.index') }}">Settings</a>
     </ui-nav-menu>
 
     @yield('page-content')
@@ -18,5 +22,13 @@
 
 @section('scripts')
     @parent
+
+    {{-- Toast after a successful write (Post/Redirect/Get) --}}
+    @if (session('toast'))
+        <script>
+            document.addEventListener('DOMContentLoaded', () => shopify.toast.show(@json(session('toast'))));
+        </script>
+    @endif
+
     @yield('page-scripts')
 @endsection

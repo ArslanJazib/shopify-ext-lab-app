@@ -1,0 +1,41 @@
+mutation ProductsExport {
+  bulkOperationRunQuery(
+    groupObjects: false
+    query: """
+    {
+      products {
+        edges {
+          node {
+            id
+            title
+            handle
+            status
+            vendor
+            productType
+            totalInventory
+            variants {
+              edges {
+                node {
+                  id
+                  sku
+                  price
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+  ) {
+    bulkOperation {
+      id
+      status
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}

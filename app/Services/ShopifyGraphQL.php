@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Exceptions\ShopifyApiException;
+use App\Exceptions\ShopifyUserErrorException;
 use Gnikyt\BasicShopifyAPI\ResponseAccess;
 use Osiset\ShopifyApp\Contracts\ShopModel;
 
@@ -38,6 +39,33 @@ class ShopifyGraphQL
         }
 
         return $body['data'];
+    }
+
+    /**
+     * Run a mutation such as 'products/Create' and return its payload (e.g. data.productCreate).
+     *
+     * @param  array<string, mixed>  $variables
+     * @return array<string, mixed>
+     *
+     * @throws ShopifyApiException when the request fails or the payload is missing
+     * @throws ShopifyUserErrorException when Shopify rejects the input (userErrors)
+     */
+    public function mutate(ShopModel $shop, string $operation, array $variables, string $payloadKey): array
+    {
+        $payload = $this->run($shop, $operation, $variables)[$payloadKey] ?? null;
+
+        if (! is_array($payload)) {
+            throw new ShopifyApiException(
+                operation: $operation,
+                details: ['message' => "The response has no [{$payloadKey}] payload."],
+            );
+        }
+
+        if (($payload['userErrors'] ?? []) !== []) {
+            throw new ShopifyUserErrorException($operation, $payload['userErrors']);
+        }
+
+        return $payload;
     }
 
     /**

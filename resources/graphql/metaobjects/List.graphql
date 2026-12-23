@@ -1,0 +1,7 @@
+query MetaobjectList($type: String!, $first: Int!) {
+  metaobjects(type: $type, first: $first) {
+    nodes {
+      ...SizeGuide
+    }
+  }
+}

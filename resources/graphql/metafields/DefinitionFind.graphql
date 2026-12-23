@@ -1,0 +1,8 @@
+query MetafieldDefinitionFind($ownerType: MetafieldOwnerType!, $namespace: String!, $key: String!) {
+  metafieldDefinitions(first: 1, ownerType: $ownerType, namespace: $namespace, key: $key) {
+    nodes {
+      id
+      name
+    }
+  }
+}
