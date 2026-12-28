@@ -12,8 +12,12 @@
         <a href="{{ URL::tokenRoute('products.index') }}">Products</a>
         <a href="{{ URL::tokenRoute('collections.index') }}">Collections</a>
         <a href="{{ URL::tokenRoute('orders.index') }}">Orders</a>
+        <a href="{{ URL::tokenRoute('customers.index') }}">Customers</a>
+        <a href="{{ URL::tokenRoute('draft-orders.create') }}">Phone order</a>
         <a href="{{ URL::tokenRoute('size-guides.index') }}">Size guides</a>
         <a href="{{ URL::tokenRoute('exports.products.show') }}">Export</a>
+        <a href="{{ URL::tokenRoute('webhook-events.index') }}">Webhook log</a>
+        <a href="{{ URL::tokenRoute('health') }}">Health</a>
         <a href="{{ URL::tokenRoute('settings.index') }}">Settings</a>
     </ui-nav-menu>
 

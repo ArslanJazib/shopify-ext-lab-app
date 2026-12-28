@@ -36,4 +36,13 @@ return [
         'link_key' => 'guide',
     ],
 
+    // The customer "registration field" (copies Customer Registration Fields).
+    'registration_field' => [
+        'owner_type' => 'CUSTOMER',
+        'namespace' => '$app:registration',
+        'key' => 'company',
+        'name' => 'Company name',
+        'type' => 'single_line_text_field',
+    ],
+
 ];

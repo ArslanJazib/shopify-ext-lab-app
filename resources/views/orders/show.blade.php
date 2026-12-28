@@ -4,6 +4,10 @@
     <s-page heading="{{ $detail?->row->name ?? 'Order' }}">
         <s-link slot="breadcrumb-actions" href="{{ URL::tokenRoute('orders.index') }}">Orders</s-link>
 
+        @if ($detail)
+            <s-button slot="primary-action" variant="primary" href="{{ URL::tokenRoute('orders.fulfillment.show', ['order' => $detail->row->id]) }}">Fulfill items</s-button>
+        @endif
+
         <x-error-banner :message="$error" />
 
         @if ($detail)

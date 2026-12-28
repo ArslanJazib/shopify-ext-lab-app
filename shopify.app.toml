@@ -8,9 +8,18 @@ name = "ext-lab"
 [webhooks]
 api_version = "2027-01"
 
+# Relative URIs follow the tunnel URL that shopify app dev sets. Both point at WebhookController.
+[[webhooks.subscriptions]]
+topics = [ "orders/create", "orders/updated", "customers/update", "app/uninstalled", "bulk_operations/finish" ]
+uri = "/webhooks"
+
+[[webhooks.subscriptions]]
+compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+uri = "/webhooks"
+
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "read_products,write_products,read_orders,write_orders,read_inventory,write_inventory,read_locations,write_files,write_metaobject_definitions,write_metaobjects,read_customers"
+scopes = "write_products,read_orders,write_orders,write_inventory,read_locations,write_files,write_metaobject_definitions,write_metaobjects,write_customers,write_draft_orders,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders"
 
 [auth]
 redirect_urls = [ "https://discovery-schema-roulette-try.trycloudflare.com/authenticate" ]

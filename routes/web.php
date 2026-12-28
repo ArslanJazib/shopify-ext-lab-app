@@ -2,10 +2,15 @@
 
 use App\Http\Controllers\CollectionController;
 use App\Http\Controllers\CollectionProductController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerRegistrationFieldController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DraftOrderController;
 use App\Http\Controllers\FileStatusController;
+use App\Http\Controllers\HealthController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderFulfillmentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductExportController;
 use App\Http\Controllers\ProductImageController;
@@ -15,7 +20,15 @@ use App\Http\Controllers\ProductVariantController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SizeGuideController;
 use App\Http\Controllers\SwatchController;
+use App\Http\Controllers\WebhookEventController;
+use App\Http\Controllers\Webhooks\WebhookController;
 use Illuminate\Support\Facades\Route;
+
+// Webhooks: called by Shopify, not the embedded page, so no session token.
+// auth.webhook checks the HMAC; CSRF is already off for every route in bootstrap/app.php.
+Route::post('/webhooks', WebhookController::class)
+    ->middleware('auth.webhook')
+    ->name('webhooks.receive');
 
 Route::middleware(['verify.shopify'])->group(function () {
     Route::get('/', DashboardController::class)->name('home');
@@ -67,9 +80,7 @@ Route::middleware(['verify.shopify'])->group(function () {
 
     // Settings
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
-    Route::post('/settings/swatch-field', [SettingsController::class, 'createSwatchField'])->name('settings.swatch-field');
-    Route::post('/settings/size-guides', [SettingsController::class, 'createSizeGuideDefinition'])->name('settings.size-guides');
-    Route::post('/settings/size-guide-field', [SettingsController::class, 'createSizeGuideField'])->name('settings.size-guide-field');
+    Route::post('/settings/setup', [SettingsController::class, 'setup'])->name('settings.setup');
 
     // Size guides
     Route::resource('size-guides', SizeGuideController::class)
@@ -81,10 +92,39 @@ Route::middleware(['verify.shopify'])->group(function () {
     Route::get('/exports/products', [ProductExportController::class, 'show'])->name('exports.products.show');
     Route::post('/exports/products', [ProductExportController::class, 'store'])->name('exports.products.store');
     Route::get('/exports/products/download', [ProductExportController::class, 'download'])->name('exports.products.download');
+    Route::post('/exports/products/check', [ProductExportController::class, 'check'])->name('exports.products.check');
 
-    // Orders
+    // Orders · Fulfillment
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
-    Route::get('/orders/{order}', [OrderController::class, 'show'])
-        ->whereNumber('order')
-        ->name('orders.show');
+    Route::whereNumber('order')->group(function () {
+        Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+        Route::get('/orders/{order}/fulfillment', [OrderFulfillmentController::class, 'show'])->name('orders.fulfillment.show');
+        Route::post('/orders/{order}/fulfillment', [OrderFulfillmentController::class, 'store'])->name('orders.fulfillment.store');
+    });
+
+    // Webhook log
+    Route::get('/webhook-events', [WebhookEventController::class, 'index'])->name('webhook-events.index');
+    Route::whereNumber('webhookEvent')->group(function () {
+        Route::get('/webhook-events/{webhookEvent}', [WebhookEventController::class, 'show'])->name('webhook-events.show');
+        Route::post('/webhook-events/{webhookEvent}/retry', [WebhookEventController::class, 'retry'])->name('webhook-events.retry');
+    });
+
+    // Customers
+    Route::resource('customers', CustomerController::class)->except('destroy')->whereNumber('customer');
+    Route::put('/customers/{customer}/registration-field', [CustomerRegistrationFieldController::class, 'update'])
+        ->whereNumber('customer')
+        ->name('customers.registration-field.update');
+
+    // Draft orders
+    Route::get('/draft-orders/create', [DraftOrderController::class, 'create'])->name('draft-orders.create');
+    Route::get('/draft-orders/calculate', [DraftOrderController::class, 'calculate'])->name('draft-orders.calculate');
+    Route::post('/draft-orders', [DraftOrderController::class, 'store'])->name('draft-orders.store');
+    Route::whereNumber('draftOrder')->group(function () {
+        Route::get('/draft-orders/{draftOrder}', [DraftOrderController::class, 'show'])->name('draft-orders.show');
+        Route::post('/draft-orders/{draftOrder}/invoice', [DraftOrderController::class, 'sendInvoice'])->name('draft-orders.invoice');
+        Route::post('/draft-orders/{draftOrder}/complete', [DraftOrderController::class, 'complete'])->name('draft-orders.complete');
+    });
+
+    // Health
+    Route::get('/health', HealthController::class)->name('health');
 });

@@ -1,4 +1,4 @@
-query DashboardSummary {
+query DashboardSummary($ordersTodayQuery: String!) {
   shop {
     name
     currencyCode
@@ -13,6 +13,9 @@ query DashboardSummary {
     count
   }
   unfulfilledOrders: ordersCount(query: "fulfillment_status:unfulfilled") {
+    count
+  }
+  ordersToday: ordersCount(query: $ordersTodayQuery) {
     count
   }
   recentOrders: orders(first: 5, sortKey: PROCESSED_AT, reverse: true) {

@@ -1,8 +1,7 @@
 @props(['action', 'clearUrl', 'isFiltered' => false])
 
 <form method="GET" action="{{ $action }}">
-    {{-- Filled with a fresh session token by the package's token handler, so verify.shopify accepts the request --}}
-    <input type="hidden" class="session-token" name="token" value="">
+    <x-session-fields />
 
     <s-stack direction="inline" gap="base" alignItems="end">
         {{ $slot }}

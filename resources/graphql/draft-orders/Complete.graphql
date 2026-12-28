@@ -1,0 +1,14 @@
+mutation DraftOrderComplete($id: ID!) {
+  draftOrderComplete(id: $id) {
+    draftOrder {
+      id
+      order {
+        id
+      }
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

@@ -1,0 +1,20 @@
+query CustomerShow($id: ID!, $registrationNamespace: String!, $registrationKey: String!) {
+  customer(id: $id) {
+    ...CustomerRow
+    firstName
+    lastName
+    defaultPhoneNumber {
+      phoneNumber
+    }
+    tags
+    createdAt
+    registrationField: metafield(namespace: $registrationNamespace, key: $registrationKey) {
+      value
+    }
+    orders(first: 5, sortKey: PROCESSED_AT, reverse: true) {
+      nodes {
+        ...OrderRow
+      }
+    }
+  }
+}

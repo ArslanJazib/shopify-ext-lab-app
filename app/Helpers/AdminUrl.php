@@ -19,6 +19,16 @@ class AdminUrl
         return "shopify://admin/collections/{$id}";
     }
 
+    public static function customer(string|int $id): string
+    {
+        return "shopify://admin/customers/{$id}";
+    }
+
+    public static function draftOrder(string|int $id): string
+    {
+        return "shopify://admin/draft_orders/{$id}";
+    }
+
     public static function newProduct(): string
     {
         return 'shopify://admin/products/new';

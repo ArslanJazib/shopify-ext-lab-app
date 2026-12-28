@@ -15,6 +15,7 @@ final readonly class DashboardSummary
         public int $activeProducts,
         public int $totalOrders,
         public int $unfulfilledOrders,
+        public int $ordersToday,
         public array $recentOrders,
     ) {}
 
@@ -31,6 +32,7 @@ final readonly class DashboardSummary
             activeProducts: $data['activeProducts']['count'],
             totalOrders: $data['allOrders']['count'],
             unfulfilledOrders: $data['unfulfilledOrders']['count'],
+            ordersToday: $data['ordersToday']['count'],
             recentOrders: array_map(OrderRow::fromNode(...), $data['recentOrders']['nodes']),
         );
     }

@@ -1,0 +1,25 @@
+query OrderFulfillmentOrders($id: ID!) {
+  order(id: $id) {
+    id
+    name
+    displayFulfillmentStatus
+    fulfillmentOrders(first: 10) {
+      nodes {
+        id
+        status
+        assignedLocation {
+          name
+        }
+        lineItems(first: 50) {
+          nodes {
+            id
+            productTitle
+            variantTitle
+            sku
+            remainingQuantity
+          }
+        }
+      }
+    }
+  }
+}

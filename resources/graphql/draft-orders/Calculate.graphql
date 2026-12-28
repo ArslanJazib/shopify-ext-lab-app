@@ -1,0 +1,45 @@
+mutation DraftOrderCalculate($input: DraftOrderInput!) {
+  draftOrderCalculate(input: $input) {
+    calculatedDraftOrder {
+      subtotalPriceSet {
+        shopMoney {
+          ...Money
+        }
+      }
+      totalDiscountsSet {
+        shopMoney {
+          ...Money
+        }
+      }
+      totalShippingPriceSet {
+        shopMoney {
+          ...Money
+        }
+      }
+      totalTaxSet {
+        shopMoney {
+          ...Money
+        }
+      }
+      totalPriceSet {
+        shopMoney {
+          ...Money
+        }
+      }
+      lineItems {
+        title
+        variantTitle
+        quantity
+        discountedTotalSet {
+          shopMoney {
+            ...Money
+          }
+        }
+      }
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

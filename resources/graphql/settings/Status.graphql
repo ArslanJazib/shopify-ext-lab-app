@@ -1,4 +1,4 @@
-query SettingsStatus($swatchNamespace: String!, $swatchKey: String!, $sizeGuideType: String!, $linkNamespace: String!, $linkKey: String!) {
+query SettingsStatus($swatchNamespace: String!, $swatchKey: String!, $sizeGuideType: String!, $linkNamespace: String!, $linkKey: String!, $registrationNamespace: String!, $registrationKey: String!) {
   swatchField: metafieldDefinitions(first: 1, ownerType: PRODUCTVARIANT, namespace: $swatchNamespace, key: $swatchKey) {
     nodes {
       id
@@ -8,6 +8,11 @@ query SettingsStatus($swatchNamespace: String!, $swatchKey: String!, $sizeGuideT
     id
   }
   sizeGuideField: metafieldDefinitions(first: 1, ownerType: PRODUCT, namespace: $linkNamespace, key: $linkKey) {
+    nodes {
+      id
+    }
+  }
+  registrationField: metafieldDefinitions(first: 1, ownerType: CUSTOMER, namespace: $registrationNamespace, key: $registrationKey) {
     nodes {
       id
     }

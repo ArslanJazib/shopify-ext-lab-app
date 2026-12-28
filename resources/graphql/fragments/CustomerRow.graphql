@@ -1,0 +1,11 @@
+fragment CustomerRow on Customer {
+  id
+  displayName
+  defaultEmailAddress {
+    emailAddress
+  }
+  numberOfOrders
+  amountSpent {
+    ...Money
+  }
+}

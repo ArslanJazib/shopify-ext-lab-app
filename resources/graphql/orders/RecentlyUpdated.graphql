@@ -1,0 +1,20 @@
+query OrdersRecentlyUpdated($first: Int!, $after: String, $query: String!) {
+  orders(first: $first, after: $after, query: $query, sortKey: UPDATED_AT) {
+    pageInfo {
+      ...PageInfo
+    }
+    nodes {
+      legacyResourceId
+      name
+      createdAt
+      updatedAt
+      displayFinancialStatus
+      displayFulfillmentStatus
+      totalPriceSet {
+        shopMoney {
+          ...Money
+        }
+      }
+    }
+  }
+}

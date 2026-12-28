@@ -23,8 +23,14 @@
                     @if (! $export->status->isFinished())
                         <s-stack direction="inline" gap="small" alignItems="center">
                             <s-spinner accessibilityLabel="Export in progress" size="base"></s-spinner>
-                            <s-text>This page refreshes every 5 seconds.</s-text>
+                            <s-text>Shopify tells the app when the export is done. This page refreshes every 5 seconds.</s-text>
                         </s-stack>
+
+                        @if ($export->status === App\Enums\Exports\ExportStatus::Running)
+                            <x-shopify-form :action="route('exports.products.check')">
+                                <s-button type="submit">Check status</s-button>
+                            </x-shopify-form>
+                        @endif
                     @endif
 
                     @if ($export->status === App\Enums\Exports\ExportStatus::Ready)
@@ -44,7 +50,7 @@
 
 @section('page-scripts')
     @if ($export && ! $export->status->isFinished())
-        {{-- B8.2: poll while not finished (the webhook replaces this in Project 3) --}}
+        {{-- Reloads from the database only: the bulk_operations/finish webhook moves the export forward --}}
         <script>
             setTimeout(() => { window.location.href = @json(URL::tokenRoute('exports.products.show')); }, 5000);
         </script>

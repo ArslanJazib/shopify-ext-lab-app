@@ -21,6 +21,22 @@
                 </s-stack>
             </s-section>
 
+            <s-section heading="Orders today">
+                <s-stack direction="inline" gap="base">
+                    <s-box padding="base" background="subdued" borderRadius="base">
+                        <s-text>From the API (live)</s-text>
+                        <s-heading>{{ number_format($summary->ordersToday) }}</s-heading>
+                    </s-box>
+
+                    <s-box padding="base" background="subdued" borderRadius="base">
+                        <s-text>Received today (via webhooks)</s-text>
+                        <s-heading>{{ number_format($ordersReceivedToday) }}</s-heading>
+                    </s-box>
+                </s-stack>
+
+                <s-paragraph>A difference means a webhook is late, failed or was never delivered. See the <s-link href="{{ URL::tokenRoute('webhook-events.index') }}">webhook log</s-link>.</s-paragraph>
+            </s-section>
+
             <s-section heading="Recent orders">
                 @if ($summary->recentOrders === [])
                     <x-empty-state heading="No orders yet" text="Orders from your store will show up here." />

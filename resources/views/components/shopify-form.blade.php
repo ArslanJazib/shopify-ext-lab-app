@@ -1,8 +1,8 @@
 @props(['action', 'method' => 'POST'])
 
-{{-- A write form: verify.shopify needs a session token on POST/PUT/DELETE, filled in by the package's token script --}}
+{{-- A write form (POST/PUT/DELETE) that stays signed in inside the Shopify admin --}}
 <form method="POST" action="{{ $action }}" {{ $attributes }}>
-    <input type="hidden" class="session-token" name="token" value="">
+    <x-session-fields />
 
     @unless (strtoupper($method) === 'POST')
         @method($method)

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Enums\Exports\ExportStatus;
 use App\Exceptions\ShopifyApiException;
 use App\Exceptions\ShopifyUserErrorException;
-use App\Jobs\BuildProductCsv;
 use App\Models\Export;
 use App\Services\ShopifyGraphQL;
 use Illuminate\Contracts\View\View;
@@ -45,24 +44,35 @@ class ProductExportController extends Controller
     }
 
     /**
-     * status page. While Shopify is still running the query, ask it for news;
-     * once it's done, hand the file to the BuildProductCsv job.
+     * status page. It only reads the database: the bulk_operations/finish webhook moves the
+     * export forward, and "Check status" asks Shopify only if that webhook is late or lost.
      */
-    public function show(ShopifyGraphQL $shopify): View
+    public function show(): View
+    {
+        return view('exports.show', ['export' => $this->latestExport(), 'error' => null]);
+    }
+
+    /**
+     * fallback "Check status" button, for when the bulk_operations/finish webhook
+     * is late or lost. Uses the same step as the webhook job (Export::applyBulkOperation).
+     */
+    public function check(ShopifyGraphQL $shopify): RedirectResponse
     {
         $export = $this->latestExport();
-        $error = null;
 
-        if ($export?->status === ExportStatus::Running) {
-            try {
-                $this->refresh($export, $shopify);
-            } catch (ShopifyApiException $exception) {
-                report($exception);
-                $error = "Couldn't check the export's progress. It will retry on the next refresh.";
-            }
+        if ($export?->status !== ExportStatus::Running) {
+            return $this->redirectWithToast('exports.products.show', [], 'Nothing to check');
         }
 
-        return view('exports.show', ['export' => $export, 'error' => $error]);
+        try {
+            $export->applyBulkOperation($shopify->run($this->shop(), 'bulk/Status', ['id' => $export->operation_id])['bulkOperation']);
+        } catch (ShopifyApiException $exception) {
+            report($exception);
+
+            return $this->backWithError("Couldn't check the export's progress. Please try again.");
+        }
+
+        return $this->redirectWithToast('exports.products.show', [], $export->status->label());
     }
 
     /**
@@ -83,35 +93,5 @@ class ProductExportController extends Controller
             ->where('shop_id', $this->shop()->getId()->toNative())
             ->latest('id')
             ->first();
-    }
-
-    /**
-     * @throws ShopifyApiException
-     */
-    private function refresh(Export $export, ShopifyGraphQL $shopify): void
-    {
-        $operation = $shopify->run($this->shop(), 'bulk/Status', ['id' => $export->operation_id])['bulkOperation'];
-
-        if ($operation === null) {
-            $export->update(['status' => ExportStatus::Failed, 'error_code' => 'NOT_FOUND']);
-
-            return;
-        }
-
-        $export->object_count = (int) $operation['objectCount'];
-
-        if ($operation['status'] === 'COMPLETED') {
-            $export->status = ExportStatus::Processing;
-        } elseif (in_array($operation['status'], ['FAILED', 'CANCELED', 'EXPIRED'], true)) {
-            $export->status = ExportStatus::Failed;
-            $export->error_code = $operation['errorCode'] ?? $operation['status'];
-        }
-
-        $export->save();
-
-        if ($export->status === ExportStatus::Processing) {
-            // The url is null when the export matched nothing; the job then writes a header-only CSV.
-            BuildProductCsv::dispatch($export->id, $operation['url']);
-        }
     }
 }

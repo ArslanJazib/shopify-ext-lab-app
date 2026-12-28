@@ -1,0 +1,19 @@
+query DraftOrderBuilder($customerQuery: String, $variantQuery: String, $searchCustomers: Boolean!, $searchVariants: Boolean!) {
+  shop {
+    currencyCode
+  }
+  customers(first: 10, query: $customerQuery) @include(if: $searchCustomers) {
+    nodes {
+      id
+      displayName
+    }
+  }
+  productVariants(first: 10, query: $variantQuery) @include(if: $searchVariants) {
+    nodes {
+      id
+      displayName
+      sku
+      price
+    }
+  }
+}
