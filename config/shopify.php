@@ -45,4 +45,23 @@ return [
         'type' => 'single_line_text_field',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Storefront Extension
+    |--------------------------------------------------------------------------
+    |
+    | "app_handle" is the app's name in theme block types (shopify://apps/ext-lab/...).
+    | "embed_handle" is the file name of the app embed in extensions/storefront/blocks.
+    | The settings metafield belongs to the app installation, and the blocks read it
+    | as app.metafields.storefront.settings, so change both places together.
+    |
+    */
+
+    'storefront' => [
+        'app_handle' => env('SHOPIFY_APP_HANDLE', 'ext-lab'),
+        'embed_handle' => 'help-button',
+        'settings_namespace' => 'storefront',
+        'settings_key' => 'settings',
+    ],
+
 ];

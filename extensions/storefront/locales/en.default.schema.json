@@ -1,0 +1,33 @@
+{
+  "blocks": {
+    "settings": {
+      "product": { "label": "Product" }
+    },
+    "help_button": {
+      "name": "Help button",
+      "settings": {
+        "phone": { "label": "WhatsApp number", "info": "Include the country code, for example 923001234567." },
+        "label": { "label": "Button label" },
+        "position": {
+          "label": "Position",
+          "options": { "left": "Left", "right": "Right" }
+        },
+        "colour": { "label": "Button colour" },
+        "show_on_mobile": { "label": "Show on mobile" }
+      }
+    },
+    "swatches": { "name": "Colour swatches" },
+    "size_guide": {
+      "name": "Size guide",
+      "settings": {
+        "default_guide": { "label": "Default size guide", "info": "The handle of the guide to use when a product has none." }
+      }
+    },
+    "quote_button": {
+      "name": "Quote button",
+      "settings": {
+        "proxy_path": { "label": "Form address", "info": "Change this only if you changed the app's proxy address in your Shopify admin." }
+      }
+    }
+  }
+}

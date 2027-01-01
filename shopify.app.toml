@@ -19,7 +19,7 @@ uri = "/webhooks"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "write_products,read_orders,write_orders,write_inventory,read_locations,write_files,write_metaobject_definitions,write_metaobjects,write_customers,write_draft_orders,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders"
+scopes = "write_products,read_orders,write_orders,write_inventory,read_locations,write_files,write_metaobject_definitions,write_metaobjects,write_customers,write_draft_orders,read_merchant_managed_fulfillment_orders,write_merchant_managed_fulfillment_orders,write_app_proxy,read_themes"
 
 [auth]
 redirect_urls = [ "https://discovery-schema-roulette-try.trycloudflare.com/authenticate" ]
@@ -27,3 +27,8 @@ redirect_urls = [ "https://discovery-schema-roulette-try.trycloudflare.com/authe
 [build]
 include_config_on_deploy = true
 automatically_update_urls_on_dev = true
+
+[app_proxy]
+url = "/proxy"
+prefix = "apps"
+subpath = "ext-lab"

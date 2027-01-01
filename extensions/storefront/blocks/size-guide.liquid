@@ -1,0 +1,48 @@
+{%- liquid
+  assign guide = block.settings.product.metafields['$app:size_guide'].guide.value
+  if guide == blank and block.settings.default_guide != blank
+    assign guide = shop.metaobjects['$app:size_guide'][block.settings.default_guide]
+  endif
+-%}
+
+{%- if guide != blank -%}
+  {%- assign modal_id = 'ext-lab-size-guide-' | append: block.id -%}
+
+  {%- capture content -%}
+    <p>{{ 'size_guide.unit' | t }} {{ guide.unit.value | escape }}</p>
+    <div class="ext-lab-chart">{{ guide.chart.value | escape }}</div>
+  {%- endcapture -%}
+
+  <div {{ block.shopify_attributes }}>
+    <button type="button" class="ext-lab-link" aria-haspopup="dialog" data-ext-lab-open="{{ modal_id }}">
+      {{ 'size_guide.open' | t }}
+    </button>
+
+    {% render 'ext-lab-modal', id: modal_id, title: guide.name.value, content: content %}
+  </div>
+
+  <script src="{{ 'modal.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.size_guide.name",
+  "target": "content",
+  "stylesheet": "ext-lab.css",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:blocks.settings.product.label",
+      "autofill": true
+    },
+    {
+      "type": "text",
+      "id": "default_guide",
+      "label": "t:blocks.size_guide.settings.default_guide.label",
+      "info": "t:blocks.size_guide.settings.default_guide.info"
+    }
+  ]
+}
+{% endschema %}

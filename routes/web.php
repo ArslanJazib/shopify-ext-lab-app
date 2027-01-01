@@ -17,8 +17,11 @@ use App\Http\Controllers\ProductImageController;
 use App\Http\Controllers\ProductOptionController;
 use App\Http\Controllers\ProductSizeGuideController;
 use App\Http\Controllers\ProductVariantController;
+use App\Http\Controllers\Proxy\QuoteController;
+use App\Http\Controllers\QuoteRequestController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SizeGuideController;
+use App\Http\Controllers\StorefrontSettingsController;
 use App\Http\Controllers\SwatchController;
 use App\Http\Controllers\WebhookEventController;
 use App\Http\Controllers\Webhooks\WebhookController;
@@ -29,6 +32,14 @@ use Illuminate\Support\Facades\Route;
 Route::post('/webhooks', WebhookController::class)
     ->middleware('auth.webhook')
     ->name('webhooks.receive');
+
+// App Proxy: https://{shop}/apps/ext-lab/* reaches /proxy/* here. No session token and no cookies;
+// auth.proxy checks Shopify's signature instead.
+Route::middleware('auth.proxy')->prefix('proxy')->name('proxy.')->group(function () {
+    Route::get('/ping', fn () => response('pong'))->name('ping');
+    Route::get('/quote', [QuoteController::class, 'show'])->name('quote.show');
+    Route::post('/quote', [QuoteController::class, 'store'])->middleware('throttle:quote-requests')->name('quote.store');
+});
 
 Route::middleware(['verify.shopify'])->group(function () {
     Route::get('/', DashboardController::class)->name('home');
@@ -81,6 +92,8 @@ Route::middleware(['verify.shopify'])->group(function () {
     // Settings
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::post('/settings/setup', [SettingsController::class, 'setup'])->name('settings.setup');
+    Route::get('/settings/storefront', [StorefrontSettingsController::class, 'edit'])->name('settings.storefront.edit');
+    Route::put('/settings/storefront', [StorefrontSettingsController::class, 'update'])->name('settings.storefront.update');
 
     // Size guides
     Route::resource('size-guides', SizeGuideController::class)
@@ -123,6 +136,14 @@ Route::middleware(['verify.shopify'])->group(function () {
         Route::get('/draft-orders/{draftOrder}', [DraftOrderController::class, 'show'])->name('draft-orders.show');
         Route::post('/draft-orders/{draftOrder}/invoice', [DraftOrderController::class, 'sendInvoice'])->name('draft-orders.invoice');
         Route::post('/draft-orders/{draftOrder}/complete', [DraftOrderController::class, 'complete'])->name('draft-orders.complete');
+    });
+
+    // Quote requests
+    Route::get('/quote-requests', [QuoteRequestController::class, 'index'])->name('quote-requests.index');
+    Route::whereNumber('quoteRequest')->group(function () {
+        Route::get('/quote-requests/{quoteRequest}', [QuoteRequestController::class, 'show'])->name('quote-requests.show');
+        Route::put('/quote-requests/{quoteRequest}', [QuoteRequestController::class, 'update'])->name('quote-requests.update');
+        Route::post('/quote-requests/{quoteRequest}/draft-order', [QuoteRequestController::class, 'storeDraftOrder'])->name('quote-requests.draft-order.store');
     });
 
     // Health

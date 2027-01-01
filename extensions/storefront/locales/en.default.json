@@ -1,0 +1,35 @@
+{
+  "ratings": {
+    "stars": {
+      "label": "Ratings"
+    },
+    "home": {
+      "recommendationText": "Recommended Product!"
+    }
+  },
+  "help_button": {
+    "message": "Hi, I have a question.",
+    "message_product": "Hi, I have a question about this product:"
+  },
+  "swatches": {
+    "label": "Colour"
+  },
+  "size_guide": {
+    "open": "Size guide",
+    "unit": "Measurements in"
+  },
+  "quote": {
+    "button": "Request a quote",
+    "name": "Name",
+    "email": "Email",
+    "quantity": "Quantity",
+    "message": "Message",
+    "submit": "Send request",
+    "success": "Thanks! We'll get back to you soon.",
+    "error": "Something went wrong. Please try again.",
+    "too_many": "Too many requests. Please try again later."
+  },
+  "modal": {
+    "close": "Close"
+  }
+}

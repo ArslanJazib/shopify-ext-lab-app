@@ -4,13 +4,14 @@ namespace App\Jobs\Webhooks;
 
 use App\Jobs\Webhooks\Concerns\HandlesWebhookEvent;
 use App\Models\OrderActivity;
+use App\Models\QuoteRequest;
 use App\Models\WebhookEvent;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
 /**
  * customers/data_request: collect what the app stores about the customer (webhook events
- * that mention them) and record a summary for the merchant in the event result. Never logs the data.
+ * that mention them, and their quote requests) and record a summary for the merchant in the event result. Never logs the data.
  */
 class CustomersDataRequestJob implements ShouldQueue
 {
@@ -57,7 +58,8 @@ class CustomersDataRequestJob implements ShouldQueue
             'customerId' => $customerId,
             'webhookEventsWithTheirData' => $eventIds,
             'orderActivityRows' => OrderActivity::query()->forShop($this->shop())->whereIn('order_id', $orderIds)->pluck('order_id')->all(),
-            'note' => 'Order activity rows hold no personal data. Webhook events listed here contain the customer in their payload.',
+            'quoteRequests' => QuoteRequest::query()->forShop($this->shop())->forCustomer($customerId, $email)->pluck('id')->all(),
+            'note' => 'Order activity rows hold no personal data. Webhook events listed here contain the customer in their payload. Quote requests listed here hold their name, email and message.',
         ]);
     }
 }

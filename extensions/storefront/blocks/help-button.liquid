@@ -1,0 +1,73 @@
+{%- liquid
+  assign phone = block.settings.phone | remove: '+' | remove: '-' | remove: '(' | remove: ')' | remove: '.' | remove: ' '
+  assign message = 'help_button.message' | t
+
+  if request.page_type == 'product' and product
+    assign message = 'help_button.message_product' | t | append: ' ' | append: product.title
+  endif
+
+  assign text = message | url_encode | replace: '+', '%20'
+
+  assign text_colour = '#ffffff'
+  assign brightness = block.settings.colour | color_brightness
+  if brightness > 128
+    assign text_colour = '#000000'
+  endif
+-%}
+
+{%- if phone != blank -%}
+  <a
+    class="ext-lab-help ext-lab-help--{{ block.settings.position }}{% unless block.settings.show_on_mobile %} ext-lab-help--desktop-only{% endunless %}"
+    style="background-color: {{ block.settings.colour }}; color: {{ text_colour }};"
+    href="https://wa.me/{{ phone | escape }}?text={{ text }}"
+    target="_blank"
+    rel="noopener"
+    {{ block.shopify_attributes }}
+  >
+    {{- block.settings.label | escape -}}
+  </a>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.help_button.name",
+  "target": "body",
+  "stylesheet": "ext-lab.css",
+  "settings": [
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "t:blocks.help_button.settings.phone.label",
+      "info": "t:blocks.help_button.settings.phone.info"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blocks.help_button.settings.label.label",
+      "default": "Chat with us"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "t:blocks.help_button.settings.position.label",
+      "options": [
+        { "value": "left", "label": "t:blocks.help_button.settings.position.options.left" },
+        { "value": "right", "label": "t:blocks.help_button.settings.position.options.right" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "color",
+      "id": "colour",
+      "label": "t:blocks.help_button.settings.colour.label",
+      "default": "#25D366"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "t:blocks.help_button.settings.show_on_mobile.label",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

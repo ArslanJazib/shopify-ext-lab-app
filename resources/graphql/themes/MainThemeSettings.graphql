@@ -1,0 +1,16 @@
+query MainThemeSettings {
+  themes(first: 1, roles: [MAIN]) {
+    nodes {
+      name
+      files(first: 1, filenames: ["config/settings_data.json"]) {
+        nodes {
+          body {
+            ... on OnlineStoreThemeFileBodyText {
+              content
+            }
+          }
+        }
+      }
+    }
+  }
+}

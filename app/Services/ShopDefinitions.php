@@ -15,6 +15,8 @@ use Osiset\ShopifyApp\Contracts\ShopModel;
  */
 class ShopDefinitions
 {
+    private const string STOREFRONT_READ = 'PUBLIC_READ';
+
     public function __construct(private ShopifyGraphQL $shopify) {}
 
     /**
@@ -29,6 +31,7 @@ class ShopDefinitions
         $this->ensureSizeGuideDefinition($shop);
         $this->ensureSizeGuideField($shop);
         $this->ensureRegistrationField($shop);
+        $this->ensureStorefrontAccess($shop);
     }
 
     /**
@@ -139,6 +142,50 @@ class ShopDefinitions
             'type' => $config['type'],
             'ownerType' => $config['owner_type'],
         ]);
+    }
+
+    /**
+     * Let the storefront read the swatch, size guide and size guide link definitions
+     * (access.storefront = PUBLIC_READ). Liquid reads metafields without it, but the size guide
+     * metaobject and the Storefront API need it. Only definitions without the access are changed.
+     *
+     * The registration field is left out on purpose: it is customer data.
+     *
+     * @throws ShopifyApiException
+     * @throws ShopifyUserErrorException
+     */
+    public function ensureStorefrontAccess(ShopModel $shop): void
+    {
+        $swatch = config('shopify.swatch');
+        $sizeGuide = config('shopify.size_guide');
+
+        $this->allowStorefrontRead($shop, $swatch['owner_type'], $swatch['namespace'], $swatch['key']);
+        $this->allowStorefrontRead($shop, 'PRODUCT', $sizeGuide['link_namespace'], $sizeGuide['link_key']);
+
+        $definition = $this->shopify->run($shop, 'metaobjects/DefinitionFind', ['type' => $sizeGuide['type']])['metaobjectDefinitionByType'];
+
+        if ($definition !== null && $definition['access']['storefront'] !== self::STOREFRONT_READ) {
+            $this->shopify->mutate($shop, 'metaobjects/DefinitionUpdate', [
+                'id' => $definition['id'],
+                'definition' => ['access' => ['storefront' => self::STOREFRONT_READ]],
+            ], 'metaobjectDefinitionUpdate');
+        }
+    }
+
+    /**
+     * @throws ShopifyApiException
+     * @throws ShopifyUserErrorException
+     */
+    private function allowStorefrontRead(ShopModel $shop, string $ownerType, string $namespace, string $key): void
+    {
+        $identifier = ['ownerType' => $ownerType, 'namespace' => $namespace, 'key' => $key];
+        $definition = $this->shopify->run($shop, 'metafields/DefinitionFind', $identifier)['metafieldDefinitions']['nodes'][0] ?? null;
+
+        if ($definition !== null && $definition['access']['storefront'] !== self::STOREFRONT_READ) {
+            $this->shopify->mutate($shop, 'metafields/DefinitionUpdate', [
+                'definition' => $identifier + ['access' => ['storefront' => self::STOREFRONT_READ]],
+            ], 'metafieldDefinitionUpdate');
+        }
     }
 
     /**

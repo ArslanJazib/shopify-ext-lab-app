@@ -1,0 +1,20 @@
+{% doc %}
+  The modal shared by the size guide and quote blocks. modal.js opens and closes it.
+  Opened with showModal(), the browser handles Escape and keeps focus inside.
+
+  @param {string} id - Unique on the page; include block.id
+  @param {string} title - The modal's heading
+  @param {string} content - The modal's HTML, built with capture (escape its values there)
+
+  @example
+  {% render 'ext-lab-modal', id: modal_id, title: title, content: content %}
+{% enddoc %}
+
+<dialog id="{{ id }}" class="ext-lab-modal" aria-labelledby="{{ id }}-title">
+  <div class="ext-lab-modal__header">
+    <h2 id="{{ id }}-title" class="ext-lab-modal__title">{{ title | escape }}</h2>
+    <button type="button" class="ext-lab-modal__close" aria-label="{{ 'modal.close' | t }}" data-ext-lab-close>&times;</button>
+  </div>
+
+  {{ content }}
+</dialog>

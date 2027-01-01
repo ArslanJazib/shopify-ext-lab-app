@@ -1,0 +1,8 @@
+query AppInstallation($namespace: String!, $key: String!) {
+  currentAppInstallation {
+    id
+    metafield(namespace: $namespace, key: $key) {
+      value
+    }
+  }
+}

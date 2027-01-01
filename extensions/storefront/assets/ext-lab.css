@@ -1,0 +1,145 @@
+/* Every class starts with ext-lab- so nothing clashes with the theme. */
+
+/* Help button: fixed, so it never moves the page */
+.ext-lab-help {
+  position: fixed;
+  bottom: 20px;
+  z-index: 50;
+  padding: 12px 20px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+  font-size: 16px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.ext-lab-help--left { left: 20px; }
+.ext-lab-help--right { right: 20px; }
+
+@media (max-width: 749px) {
+  .ext-lab-help--desktop-only { display: none; }
+}
+
+/* Swatches: a fixed size, so the page doesn't shift */
+.ext-lab-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 32px;
+  margin: 12px 0;
+}
+
+.ext-lab-swatch {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 30%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ext-lab-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000;
+}
+
+/* Buttons */
+.ext-lab-button {
+  padding: 12px 24px;
+  border: 1px solid currentcolor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ext-lab-button:disabled { opacity: 0.5; cursor: default; }
+
+.ext-lab-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ext-lab-help:focus-visible,
+.ext-lab-swatch:focus-visible,
+.ext-lab-button:focus-visible,
+.ext-lab-link:focus-visible,
+.ext-lab-modal__close:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 5px;
+}
+
+/* Modal */
+.ext-lab-modal {
+  box-sizing: border-box;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #121212;
+}
+
+.ext-lab-modal::backdrop { background: rgb(0 0 0 / 50%); }
+
+.ext-lab-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+}
+
+.ext-lab-modal__title { margin: 0; color: inherit; font-size: 20px; }
+
+.ext-lab-modal__close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ext-lab-chart { white-space: pre-line; }
+
+/* Quote form */
+.ext-lab-page { max-width: 560px; margin: 0 auto; padding: 40px 20px; }
+
+.ext-lab-form { display: grid; gap: 8px; }
+
+.ext-lab-form input,
+.ext-lab-form select,
+.ext-lab-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  background: #fff;
+  color: #121212;
+  font: inherit;
+}
+
+/* The honeypot: out of sight, but not display: none, which some bots skip */
+.ext-lab-extra {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ext-lab-status { min-height: 1.5em; margin: 0; white-space: pre-line; }
+.ext-lab-status--error { color: #b3261e; }

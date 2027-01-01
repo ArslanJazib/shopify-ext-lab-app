@@ -1,0 +1,88 @@
+{%- liquid
+  assign quote_product = block.settings.product
+  assign modal_id = 'ext-lab-quote-' | append: block.id
+  assign button_text = app.metafields.storefront.settings.value.quoteButtonText
+  if button_text == blank
+    assign button_text = 'quote.button' | t
+  endif
+
+  assign is_page_product = false
+  if request.page_type == 'product' and product.id == quote_product.id
+    assign is_page_product = true
+  endif
+-%}
+
+{%- if quote_product != blank -%}
+  {%- capture content -%}
+    <p>{{ quote_product.title | escape }}</p>
+
+    <form
+      class="ext-lab-form"
+      method="post"
+      action="{{ block.settings.proxy_path | escape }}"
+      data-ext-lab-quote
+      data-page-product="{{ is_page_product }}"
+      data-success="{{ 'quote.success' | t }}"
+      data-error="{{ 'quote.error' | t }}"
+      data-too-many="{{ 'quote.too_many' | t }}"
+    >
+      <input type="hidden" name="productId" value="{{ quote_product.id }}">
+      <input type="hidden" name="variantId" value="{{ quote_product.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="productTitle" value="{{ quote_product.title | escape }}">
+
+      <label for="{{ modal_id }}-name">{{ 'quote.name' | t }}</label>
+      <input id="{{ modal_id }}-name" type="text" name="name" value="{{ customer.name | escape }}" maxlength="191" autocomplete="name" required>
+
+      <label for="{{ modal_id }}-email">{{ 'quote.email' | t }}</label>
+      <input id="{{ modal_id }}-email" type="email" name="email" value="{{ customer.email | escape }}" maxlength="191" autocomplete="email" required>
+
+      <label for="{{ modal_id }}-quantity">{{ 'quote.quantity' | t }}</label>
+      <input id="{{ modal_id }}-quantity" type="number" name="quantity" value="1" min="1" max="9999" required>
+
+      <label for="{{ modal_id }}-message">{{ 'quote.message' | t }}</label>
+      <textarea id="{{ modal_id }}-message" name="message" rows="4" maxlength="2000"></textarea>
+
+      <div class="ext-lab-extra" aria-hidden="true">
+        <input type="text" name="extra_details" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" class="ext-lab-button">{{ 'quote.submit' | t }}</button>
+      <p class="ext-lab-status" role="status" data-ext-lab-status></p>
+    </form>
+  {%- endcapture -%}
+
+  <div {{ block.shopify_attributes }}>
+    <button type="button" class="ext-lab-button" aria-haspopup="dialog" data-ext-lab-open="{{ modal_id }}">
+      {{- button_text | escape -}}
+    </button>
+
+    {% render 'ext-lab-modal', id: modal_id, title: button_text, content: content %}
+  </div>
+
+  <script src="{{ 'modal.js' | asset_url }}" defer></script>
+  <script src="{{ 'quote.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.quote_button.name",
+  "target": "content",
+  "stylesheet": "ext-lab.css",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:blocks.settings.product.label",
+      "autofill": true
+    },
+    {
+      "type": "text",
+      "id": "proxy_path",
+      "label": "t:blocks.quote_button.settings.proxy_path.label",
+      "info": "t:blocks.quote_button.settings.proxy_path.info",
+      "default": "/apps/ext-lab/quote"
+    }
+  ]
+}
+{% endschema %}

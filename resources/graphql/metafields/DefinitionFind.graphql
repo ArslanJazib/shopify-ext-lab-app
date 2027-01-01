@@ -3,6 +3,9 @@ query MetafieldDefinitionFind($ownerType: MetafieldOwnerType!, $namespace: Strin
     nodes {
       id
       name
+      access {
+        storefront
+      }
     }
   }
 }

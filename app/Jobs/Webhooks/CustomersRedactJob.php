@@ -4,13 +4,14 @@ namespace App\Jobs\Webhooks;
 
 use App\Jobs\Webhooks\Concerns\HandlesWebhookEvent;
 use App\Models\OrderActivity;
+use App\Models\QuoteRequest;
 use App\Models\WebhookEvent;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
 /**
  * customers/redact: delete or anonymise that customer's data: webhook event payloads that
- * mention the customer ID or email. Order activity holds no personal data.
+ * mention the customer ID or email, and their quote requests. Order activity holds no personal data.
  */
 class CustomersRedactJob implements ShouldQueue
 {
@@ -57,12 +58,15 @@ class CustomersRedactJob implements ShouldQueue
 
         $deletedOrders = OrderActivity::query()->forShop($this->shop())->whereIn('order_id', $orderIds)->delete();
 
+        $deletedQuotes = QuoteRequest::query()->forShop($this->shop())->forCustomer($customerId, $email)->delete();
+
         $request->update(['payload' => $redacted + ['customerId' => $customerId]]);
 
         $this->markProcessed([
             'customerId' => $customerId,
             'webhookEventsRedacted' => $redactedEvents,
             'orderActivityRowsDeleted' => $deletedOrders,
+            'quoteRequestsDeleted' => $deletedQuotes,
         ]);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Jobs\Webhooks;
 use App\Jobs\Webhooks\Concerns\HandlesWebhookEvent;
 use App\Models\Export;
 use App\Models\OrderActivity;
+use App\Models\QuoteRequest;
 use App\Models\WebhookEvent;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -51,6 +52,7 @@ class ShopRedactJob implements ShouldQueue
         Storage::deleteDirectory("exports/{$shopId}");
         Export::query()->where('shop_id', $shopId)->delete();
         OrderActivity::query()->where('shop_id', $shopId)->delete();
+        QuoteRequest::query()->where('shop_id', $shopId)->delete();
         WebhookEvent::query()->where('shop_id', $shopId)->delete();
         $shop->forceDelete();
 
