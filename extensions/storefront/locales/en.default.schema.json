@@ -16,7 +16,20 @@
         "show_on_mobile": { "label": "Show on mobile" }
       }
     },
-    "swatches": { "name": "Colour swatches" },
+    "swatches": {
+      "name": "Colour swatches",
+      "settings": {
+        "swatch_size": { "label": "Size" },
+        "shape": {
+          "label": "Shape",
+          "options": { "round": "Round", "square": "Square" }
+        },
+        "hide_theme_colours": {
+          "label": "Hide the theme's colour options",
+          "info": "Keep the theme's variant picker on the page. Its colours are hidden only when each one has its own swatch."
+        }
+      }
+    },
     "size_guide": {
       "name": "Size guide",
       "settings": {
@@ -26,6 +39,17 @@
     "quote_button": {
       "name": "Quote button",
       "settings": {
+        "style": {
+          "label": "Style",
+          "options": { "outline": "Outline", "solid": "Solid" }
+        },
+        "button_colour": { "label": "Button colour", "info": "Leave empty to use the theme's text colour for outline, or black for solid." },
+        "text_colour": { "label": "Text colour", "info": "Used by the solid style only. White when empty." },
+        "corners": {
+          "label": "Corners",
+          "options": { "theme": "Same as theme", "square": "Square", "rounded": "Rounded", "pill": "Pill" }
+        },
+        "full_width": { "label": "Full width" },
         "proxy_path": { "label": "Form address", "info": "Change this only if you changed the app's proxy address in your Shopify admin." }
       }
     }

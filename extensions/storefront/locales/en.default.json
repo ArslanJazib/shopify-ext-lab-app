@@ -1,12 +1,4 @@
 {
-  "ratings": {
-    "stars": {
-      "label": "Ratings"
-    },
-    "home": {
-      "recommendationText": "Recommended Product!"
-    }
-  },
   "help_button": {
     "message": "Hi, I have a question.",
     "message_product": "Hi, I have a question about this product:"

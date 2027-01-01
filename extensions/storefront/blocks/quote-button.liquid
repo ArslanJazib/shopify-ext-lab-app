@@ -10,7 +10,26 @@
   if request.page_type == 'product' and product.id == quote_product.id
     assign is_page_product = true
   endif
+
+  assign wrapper_class = 'ext-lab-quote ext-lab-quote--outline'
+  if block.settings.style == 'solid'
+    assign wrapper_class = 'ext-lab-quote ext-lab-quote--solid'
+  endif
+  if block.settings.full_width == false
+    assign wrapper_class = wrapper_class | append: ' ext-lab-quote--inline'
+  endif
 -%}
+
+{%- comment -%} Only what the merchant chose: anything left out falls back to the theme's look in ext-lab.css. {%- endcomment -%}
+{%- capture wrapper_style -%}
+  {%- if block.settings.button_colour != blank -%}--ext-lab-button-colour: {{ block.settings.button_colour }};{%- endif -%}
+  {%- if block.settings.text_colour != blank -%}--ext-lab-button-text: {{ block.settings.text_colour }};{%- endif -%}
+  {%- case block.settings.corners -%}
+    {%- when 'square' -%}--ext-lab-radius: 0px;
+    {%- when 'rounded' -%}--ext-lab-radius: 8px;
+    {%- when 'pill' -%}--ext-lab-radius: 999px;
+  {%- endcase -%}
+{%- endcapture -%}
 
 {%- if quote_product != blank -%}
   {%- capture content -%}
@@ -51,7 +70,7 @@
     </form>
   {%- endcapture -%}
 
-  <div {{ block.shopify_attributes }}>
+  <div class="{{ wrapper_class }}" style="{{ wrapper_style }}" {{ block.shopify_attributes }}>
     <button type="button" class="ext-lab-button" aria-haspopup="dialog" data-ext-lab-open="{{ modal_id }}">
       {{- button_text | escape -}}
     </button>
@@ -75,6 +94,46 @@
       "id": "product",
       "label": "t:blocks.settings.product.label",
       "autofill": true
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:blocks.quote_button.settings.style.label",
+      "options": [
+        { "value": "outline", "label": "t:blocks.quote_button.settings.style.options.outline" },
+        { "value": "solid", "label": "t:blocks.quote_button.settings.style.options.solid" }
+      ],
+      "default": "outline"
+    },
+    {
+      "type": "color",
+      "id": "button_colour",
+      "label": "t:blocks.quote_button.settings.button_colour.label",
+      "info": "t:blocks.quote_button.settings.button_colour.info"
+    },
+    {
+      "type": "color",
+      "id": "text_colour",
+      "label": "t:blocks.quote_button.settings.text_colour.label",
+      "info": "t:blocks.quote_button.settings.text_colour.info"
+    },
+    {
+      "type": "select",
+      "id": "corners",
+      "label": "t:blocks.quote_button.settings.corners.label",
+      "options": [
+        { "value": "theme", "label": "t:blocks.quote_button.settings.corners.options.theme" },
+        { "value": "square", "label": "t:blocks.quote_button.settings.corners.options.square" },
+        { "value": "rounded", "label": "t:blocks.quote_button.settings.corners.options.rounded" },
+        { "value": "pill", "label": "t:blocks.quote_button.settings.corners.options.pill" }
+      ],
+      "default": "theme"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:blocks.quote_button.settings.full_width.label",
+      "default": true
     },
     {
       "type": "text",

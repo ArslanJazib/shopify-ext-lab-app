@@ -25,19 +25,26 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  min-height: 32px;
+  min-height: var(--ext-lab-swatch-size, 32px);
   margin: 12px 0;
 }
 
+.ext-lab-swatches__label { flex-basis: 100%; margin: 0; }
+
+/* The theme's own colour options, when the merchant hides them. !important beats the theme's display rules. */
+.ext-lab-hidden { display: none !important; }
+
 .ext-lab-swatch {
   box-sizing: border-box;
-  width: 32px;
-  height: 32px;
+  width: var(--ext-lab-swatch-size, 32px);
+  height: var(--ext-lab-swatch-size, 32px);
   padding: 0;
   border: 1px solid rgb(0 0 0 / 30%);
   border-radius: 50%;
   cursor: pointer;
 }
+
+.ext-lab-swatches--square .ext-lab-swatch { border-radius: 4px; }
 
 .ext-lab-swatch[aria-pressed="true"] {
   box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000;
@@ -45,13 +52,27 @@
 
 /* Buttons */
 .ext-lab-button {
+  width: 100%;
+  min-height: 46px;
   padding: 12px 24px;
   border: 1px solid currentcolor;
+  border-radius: var(--ext-lab-radius, var(--buttons-radius, 4px));
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
+
+/* Outline colours only the button on the page: the popup is always white, so its button stays dark */
+.ext-lab-quote--outline > .ext-lab-button { color: var(--ext-lab-button-colour, inherit); }
+
+.ext-lab-quote--solid .ext-lab-button {
+  border-color: var(--ext-lab-button-colour, #121212);
+  background: var(--ext-lab-button-colour, #121212);
+  color: var(--ext-lab-button-text, #fff);
+}
+
+.ext-lab-quote--inline > .ext-lab-button { width: auto; }
 
 .ext-lab-button:disabled { opacity: 0.5; cursor: default; }
 

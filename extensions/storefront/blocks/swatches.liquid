@@ -31,14 +31,24 @@
 
 {%- if has_swatches -%}
   <div
-    class="ext-lab-swatches"
+    class="ext-lab-swatches{% if block.settings.shape == 'square' %} ext-lab-swatches--square{% endif %}"
+    style="--ext-lab-swatch-size: {{ block.settings.swatch_size | default: 32 }}px;"
     role="group"
     aria-label="{{ 'swatches.label' | t }}"
     data-ext-lab-swatches
     data-page-product="{{ is_page_product }}"
     data-product-url="{{ swatch_product.url }}"
+    data-colour-index="{{ colour_index }}"
+    data-hide-theme-colours="{{ block.settings.hide_theme_colours | default: false }}"
     {{ block.shopify_attributes }}
   >
+    {%- if colour_index >= 0 -%}
+      <p class="ext-lab-swatches__label">
+        {{ swatch_product.options[colour_index] | escape }}:
+        <span data-ext-lab-swatch-name>{{ selected.options[colour_index] | escape }}</span>
+      </p>
+    {%- endif -%}
+
     {%- for variant in swatch_product.variants -%}
       {%- liquid
         assign colour = variant.metafields['$app:swatch'].color.value | downcase
@@ -93,6 +103,33 @@
       "id": "product",
       "label": "t:blocks.settings.product.label",
       "autofill": true
+    },
+    {
+      "type": "range",
+      "id": "swatch_size",
+      "label": "t:blocks.swatches.settings.swatch_size.label",
+      "min": 24,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "t:blocks.swatches.settings.shape.label",
+      "options": [
+        { "value": "round", "label": "t:blocks.swatches.settings.shape.options.round" },
+        { "value": "square", "label": "t:blocks.swatches.settings.shape.options.square" }
+      ],
+      "default": "round"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_theme_colours",
+      "label": "t:blocks.swatches.settings.hide_theme_colours.label",
+      "info": "t:blocks.swatches.settings.hide_theme_colours.info",
+      "default": false
     }
   ]
 }

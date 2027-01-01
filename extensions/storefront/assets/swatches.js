@@ -17,7 +17,7 @@
     if (!variant) return;
 
     if (wrapper.dataset.pageProduct === 'true' && selectInPicker(wrapper, variant)) {
-      markSelected(wrapper, swatch.dataset.colour);
+      markSelected(wrapper, variant);
     } else {
       const url = new URL(wrapper.dataset.productUrl, window.location.origin);
       url.searchParams.set('variant', variant.id);
@@ -32,9 +32,40 @@
     document.querySelectorAll('[data-ext-lab-swatches][data-page-product="true"]').forEach((wrapper) => {
       const chosen = optionGroups(wrapper)?.map(chosenValue);
       const variant = chosen && variants(wrapper).find(({ options }) => options.every((value, i) => value === chosen[i]));
-      if (variant) markSelected(wrapper, variant.colour);
+      if (variant) markSelected(wrapper, variant);
     });
   });
+
+  // The theme replaces its picker after each choice, so hide the colours again whenever the page changes.
+  hideThemeColours();
+  if (document.querySelector('[data-hide-theme-colours="true"]') || window.Shopify?.designMode) {
+    new MutationObserver(hideThemeColours).observe(document.body, { childList: true, subtree: true });
+  }
+
+  function hideThemeColours() {
+    document.querySelectorAll('[data-hide-theme-colours="true"][data-page-product="true"]').forEach((wrapper) => {
+      if (!everyColourHasASwatch(wrapper)) return;
+
+      const group = optionGroups(wrapper)?.[wrapper.dataset.colourIndex];
+      // A dropdown's label sits outside it, so hide the box around both, if it's one we know.
+      const row = group?.matches('select') ? group.closest('.product-form__input, .variant-option') : group;
+      row?.classList.add('ext-lab-hidden');
+    });
+  }
+
+  /** False when a colour has no swatch or shares one: hiding the theme's options would make it impossible to choose. */
+  function everyColourHasASwatch(wrapper) {
+    const index = Number(wrapper.dataset.colourIndex);
+    if (index < 0) return false;
+
+    const all = variants(wrapper);
+    const count = (values) => new Set(values).size;
+    const pairs = count(all.map(({ colour, options }) => `${colour}|${options[index]}`));
+
+    return all.every(({ colour }) => colour)
+      && pairs === count(all.map(({ colour }) => colour))
+      && pairs === count(all.map(({ options }) => options[index]));
+  }
 
   function variants(wrapper) {
     return JSON.parse(wrapper.querySelector('[data-ext-lab-variants]').textContent);
@@ -91,7 +122,10 @@
     return true;
   }
 
-  function markSelected(wrapper, colour) {
+  function markSelected(wrapper, { colour, options }) {
+    const name = wrapper.querySelector('[data-ext-lab-swatch-name]');
+    if (name) name.textContent = options[wrapper.dataset.colourIndex];
+
     wrapper.querySelectorAll('.ext-lab-swatch').forEach((swatch) => {
       swatch.setAttribute('aria-pressed', String(swatch.dataset.colour === colour));
     });
